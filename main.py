@@ -8,6 +8,8 @@ produces byte-identical output.
 
 import os
 
+DEFAULT_OUTPUT = "/output/entry.txt"
+
 EXCUSE = (
     "Sorry I'm late \u2014 my alarm clock took Monday off, "
     "my coffee machine went on strike, "
@@ -16,7 +18,7 @@ EXCUSE = (
 
 
 def main() -> int:
-    out_path = os.environ.get("ENTRY_OUTPUT") or "/output/entry.txt"
+    out_path = os.environ.get("ENTRY_OUTPUT") or DEFAULT_OUTPUT
     parent = os.path.dirname(out_path)
     if parent:
         os.makedirs(parent, exist_ok=True)
